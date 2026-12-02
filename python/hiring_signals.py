@@ -1,7 +1,7 @@
 """New LinkedIn jobs and changed company pages in one pass.
 
-Price at the Free tier, per returned row: linkedin-jobs-feed $0.00033,
-linkedin-company-monitor $0.00129. No per-item charge when an input yields
+Price at the Free tier, per returned row: linkedin-jobs-feed $0.00140,
+linkedin-company-monitor $0.00200. No per-item charge when an input yields
 nothing; Apify's run start fee still applies.
 
 Run (APIFY_TOKEN set): python hiring_signals.py
@@ -33,7 +33,7 @@ COMPANY_INPUT = {
 }
 
 PRICE_PER_ROW = {
-    "kizukidata/linkedin-jobs-feed": 0.0012,
+    "kizukidata/linkedin-jobs-feed": 0.0014,
     "kizukidata/linkedin-company-monitor": 0.0020,
 }
 

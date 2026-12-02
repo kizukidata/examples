@@ -1,8 +1,9 @@
 """A morning digest from Google News, Telegram channels and YouTube channels.
 
 Price at the Free tier, per returned row: google-news-feed $0.00136,
-telegram-channel-feed $0.00028, youtube-channel-monitor $0.00024. No per-item
-charge when an input yields nothing; Apify's run start fee still applies.
+telegram-channel-feed $0.00028, youtube-channel-monitor $0.00050 from
+2026-12-15 ($0.00024 through 2026-12-14). No per-item charge when an input
+yields nothing; Apify's run start fee still applies.
 
 Run (APIFY_TOKEN set): python news_digest.py
 
@@ -39,9 +40,9 @@ YOUTUBE_INPUT = {
 }
 
 PRICE_PER_ROW = {
-    "kizukidata/google-news-feed": 0.0017,
-    "kizukidata/telegram-channel-feed": 0.0020,
-    "kizukidata/youtube-channel-monitor": 0.0011,
+    "kizukidata/google-news-feed": 0.00136,
+    "kizukidata/telegram-channel-feed": 0.00028,
+    "kizukidata/youtube-channel-monitor": 0.0005,  # $0.00050 from 2026-12-15 ($0.00024 through 2026-12-14)
 }
 
 
