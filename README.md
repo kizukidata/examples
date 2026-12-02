@@ -35,20 +35,20 @@ cd javascript && npm install && node rag_ingest.mjs
 
 ## Prices
 
-Apify Free tier prices per returned row, November 2026. A higher Apify plan lowers the row price; it does not change the run start fee.
+Apify Free tier prices per returned row, December 2026. A higher Apify plan lowers the row price; it does not change the run start fee.
 
 | Actor | One row | Per row | Rows for the USD 5 monthly free credit (start fees aside) |
 |---|---|---|---|
-| `youtube-transcripts` | one video's captions: Markdown, segments, chunks | $0.0010 | 5,000 videos |
+| `youtube-transcripts` | one video's captions: Markdown, segments, chunks | $0.0015 | 3,333 videos |
 | `pdf-to-markdown` | one PDF as page-numbered Markdown | $0.0016 | 3,125 PDFs |
-| `url-to-markdown` | one page's main content as Markdown | $0.00033 | 15,151 pages |
-| `linkedin-jobs-feed` | one job posting, with the job page read | $0.00033 | 15,151 jobs |
-| `linkedin-company-monitor` | one company page | $0.00129 | 3,875 companies |
+| `url-to-markdown` | one page's main content as Markdown | $0.00080 | 6,250 pages |
+| `linkedin-jobs-feed` | one job posting, with the job page read | $0.00140 | 3,571 jobs |
+| `linkedin-company-monitor` | one company page | $0.00200 | 2,500 companies |
 | `google-news-feed` | one article | $0.00136 | 3,676 articles |
 | `telegram-channel-feed` | one post | $0.00028 | 17,857 posts |
-| `youtube-channel-monitor` | one channel, video or comment row | $0.00024 | 20,833 rows |
+| `youtube-channel-monitor` | one channel, video or comment row | $0.00050 from 2026-12-15 ($0.00024 through 2026-12-14) | 10,000 rows from 2026-12-15 (20,833 through 2026-12-14) |
 | `note-articles-feed` | one note.com article | $0.00121 | 4,132 articles |
-| `tiktok-ads-monitor` | one ad | $0.00033 | 15,151 ads |
+| `tiktok-ads-monitor` | one ad | $0.00049 | 10,204 ads |
 | `wechat-article-reader` | one WeChat Official Account article: text, Markdown, account data | $0.0016 | 3,125 articles |
 | `mcp-server-directory` | one public MCP server merged from three directories | $0.00036 | 13,888 servers |
 | `ucp-readiness` | one online store with a UCP profile: version, capabilities, MCP endpoint | $0.0020 | 2,500 stores with a profile |
@@ -119,7 +119,7 @@ Kizuki is an independent developer on Apify Store. The Actors are unofficial and
 
 - このリポジトリは Kizuki の Actor を、用途ごと（RAG 取り込み・採用の変化・ニュースの朝のまとめ・広告の変化）に API・Python・JavaScript・MCP・n8n から使う例です。MIT で、書き換えて使えます。
 - トークンは環境変数 `APIFY_TOKEN` から読みます。値はどのファイルにも入っていません。
-- 値段は 1 行あたり（Free の段、2026-11 の時点）。例ごとに、その Actor の値段を書いてあります。Free の月 USD 5 で何件ほど試せるかも表にしています。
+- 値段は 1 行あたり（Free の段、2026-12 の時点）。例ごとに、その Actor の値段を書いてあります。Free の月 USD 5 で何件ほど試せるかも表にしています。
 - 入力を処理して 0 件だったときは、1 件あたりの課金はありません。テキストの無い PDF は `status: "scan"` の行で返り、課金されません。ダウンロードできなかった PDF は `status: "failed"` の行で返り、これも課金されません。PDF でないページや読めないファイルは run の `OUTPUT` に載り、どちらも課金されません。読めない URL は行を作らず、run の `OUTPUT` の `skippedInputs` に残ります。UCP の確かめは、調べた店ごとに行を返し（changedOnly のときは変わった店だけ）、プロフィールを返した店（`status: "supported"`）だけ課金します。走らせるたびに Apify の起動料（1 GB ごとに USD 0.00005、1 GB 未満でも 1 回分。2 GB なら USD 0.0001。既定のメモリは各 Actor の頁）がかかります。
 - `onlyNewItems` / `onlyChanges` を付けると、前回と同じ入力で返した行は返さず、課金もしません（状態は自分のアカウントの key-value store に 90 日残ります）。最初の 1 回は窓の中の全部が返るので、`maxItems` を小さくして始めてください。
 - MCP は 8 つのまとめ（hiring-signals・news-monitoring・rag-ingest・eu-tenders・social-monitoring・work-visa-data・mcp-server-directory・ucp-readiness）を公式の MCP Registry に置いています。`https://mcp.apify.com?tools=...` の形で、使う Actor だけを読み込めます。
